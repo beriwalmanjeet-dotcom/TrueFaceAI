@@ -129,6 +129,7 @@ public class MainActivity extends Activity {
         addResolution("HD");
         addResolution("2K");
         addResolution("4K");
+        addResolution("8K");
         page.addView(resolutionRow);
 
         TextView note = new TextView(this);
@@ -193,6 +194,7 @@ public class MainActivity extends Activity {
             addResolution("HD");
             addResolution("2K");
             addResolution("4K");
+        addResolution("8K");
         });
         resolutionRow.addView(b, p);
     }
