@@ -146,9 +146,32 @@ public class MainActivity extends Activity {
         enhance.setOnClickListener(v -> {
             if (bitmap == null) {
                 showMessage("पहले गैलरी से फोटो चुनें");
-            } else {
-                showMessage("ऑनलाइन AI सेवा अगले चरण में जोड़ी जाएगी");
+                return;
             }
+
+            Bitmap inputBitmap = bitmap;
+            enhance.setEnabled(false);
+            showMessage("AI फोटो प्रोसेसिंग शुरू हो रही है...");
+
+            new Thread(() -> {
+                try {
+                    Bitmap enhancedBitmap =
+                        RealEsrganEngine.enhance(this, inputBitmap);
+
+                    runOnUiThread(() -> {
+                        bitmap = enhancedBitmap;
+                        photo.setImageBitmap(enhancedBitmap);
+                        enhance.setEnabled(true);
+                        showMessage("AI Enhancement पूरा हुआ");
+                    });
+
+                } catch (Exception e) {
+                    runOnUiThread(() -> {
+                        enhance.setEnabled(true);
+                        showMessage("AI Error: " + e.getMessage());
+                    });
+                }
+            }).start();
         });
 
         LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(-1, dp(58));
@@ -194,7 +217,7 @@ public class MainActivity extends Activity {
             addResolution("HD");
             addResolution("2K");
             addResolution("4K");
-        addResolution("8K");
+            addResolution("8K");
         });
         resolutionRow.addView(b, p);
     }
