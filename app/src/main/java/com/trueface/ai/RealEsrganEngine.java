@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 
-import com.microsoft.onnxruntime.*;
+import ai.onnxruntime.*;
 
 import java.io.File;
 import java.io.FileOutputStream;
